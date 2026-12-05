@@ -1,7 +1,9 @@
 services:
   mlflow:
     image: mlpipeline:latest
-    build: .
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
     command: >-
       uv run --no-sync mlflow server
       --host 0.0.0.0
@@ -21,7 +23,9 @@ services:
 
   training:
     image: mlpipeline:latest
-    build: .
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
     environment:
       MLFLOW_TRACKING_URI: http://mlflow:5000
     volumes:
@@ -37,7 +41,7 @@ services:
     image: mlpipeline-cuda:latest
     build:
       context: .
-      dockerfile: Dockerfile.cuda
+      dockerfile: docker/Dockerfile.cuda
     gpus: all
     environment:
       MLFLOW_TRACKING_URI: http://mlflow:5000
