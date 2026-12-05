@@ -15,5 +15,7 @@ list of tasks:
 - [X] homework №7: try model registy and onnx format of pytorch model
 - [X] homework №8: add Dockerfile
 - [X] homework №9: add simple docker-compose.yaml 
+- [X] homework №10: added support for gpu usage
+
 
 
