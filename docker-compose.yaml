@@ -32,5 +32,22 @@ services:
       mlflow:
         condition: service_healthy
 
+  training-gpu:
+    profiles: [gpu]
+    image: mlpipeline-cuda:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.cuda
+    gpus: all
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    volumes:
+      - ./data:/app/data:ro
+      - ./results:/app/results
+      - ./runs:/app/runs
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
 volumes:
   mlflow-data:

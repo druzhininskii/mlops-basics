@@ -19,6 +19,8 @@ import os
 def train_step(model, optimizer, batch):
     model.train()
     features, labels, lengths = batch
+    device = next(model.parameters()).device
+    features, labels, lengths = (x.to(device) for x in (features, labels, lengths))
 
     optimizer.zero_grad()
     logits = model(features, lengths)
@@ -55,6 +57,8 @@ def evaluate(model, loader):
     total_samples = 0
 
     for features, labels, lengths in loader:
+        device = next(model.parameters()).device
+        features, labels, lengths = (x.to(device) for x in (features, labels, lengths))
         logits = model(features, lengths)
         loss = F.cross_entropy(logits, labels)
 
@@ -80,6 +84,8 @@ def train_model(
     mlflow.set_experiment("protein-classification")
 
     torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Training device: {device}")
 
     clean = pd.read_csv("data/proteins_clean.csv")
 
@@ -124,7 +130,7 @@ def train_model(
         model = ProteinClassifier(
             num_classes=len(classes),
             hidden_size=hidden_size,
-        )
+        ).to(device)
         optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
 
         baseline = (

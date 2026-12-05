@@ -1,0 +1,16 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+RUN pip install uv
+
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen
+RUN uv pip install --python .venv/bin/python --reinstall-package torch \
+    "torch==$(.venv/bin/python -c 'import importlib.metadata; print(importlib.metadata.version("torch").split("+")[0])')" \
+    --index https://pypi.org/simple \
+    && .venv/bin/python -c 'import torch; assert torch.version.cuda'
+
+COPY . .
+
+CMD ["uv", "run", "--no-sync", "python", "main.py"]
