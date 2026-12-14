@@ -22,6 +22,9 @@ spec:
         - name: mlflow
           image: mlpipeline:latest
           imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: mlflow-config
 
           command:
             - uv
@@ -38,7 +41,7 @@ spec:
             - --artifacts-destination
             - /mlflow/artifacts
             - --allowed-hosts
-            - mlflow:5000,localhost:5000,127.0.0.1:5000
+            - "$(MLFLOW_ALLOWED_HOSTS)"
 
           ports:
             - containerPort: 5000
@@ -49,4 +52,5 @@ spec:
 
       volumes:
         - name: mlflow-data
-          emptyDir: {}
+          persistentVolumeClaim:
+            claimName: mlflow-pvc

@@ -17,6 +17,7 @@ list of tasks:
 - [X] homework №9: add simple docker-compose.yaml 
 - [X] homework №10: added support for gpu usage
 - [X] homework №11: added kubernetes manifests and deployed mlflow locally with kind
+- [X] homework №12: add сonfigmap and persistent storage for mlflow in kubernetes
 
 
 
