@@ -1,0 +1,15 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+RUN pip install uv
+
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen
+
+RUN pip install "apache-airflow[standard]==3.4.1" \
+    --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.4.1/constraints-3.13.txt"
+
+COPY . .
+
+CMD ["airflow", "standalone"]

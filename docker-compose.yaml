@@ -53,5 +53,30 @@ services:
       mlflow:
         condition: service_healthy
 
+  airflow:
+    profiles: [airflow]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.airflow
+    environment:
+      AIRFLOW_HOME: /opt/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__CORE__DAGS_FOLDER: /app/airflow/dags
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      TRAINING_EPOCHS: ${TRAINING_EPOCHS:-1}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./airflow/dags:/app/airflow/dags:ro
+      - ./data:/app/data
+      - ./results:/app/results
+      - ./runs:/app/runs
+      - airflow-data:/opt/airflow
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
 volumes:
   mlflow-data:
+  airflow-data:
