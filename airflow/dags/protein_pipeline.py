@@ -3,6 +3,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from airflow.providers.standard.operators.bash import BashOperator
+from airflow.providers.standard.sensors.filesystem import FileSensor
 from airflow.sdk import dag, task
 
 
@@ -15,6 +16,14 @@ from airflow.sdk import dag, task
     default_args={"retries": 2, "retry_delay": timedelta(seconds=30)},
 )
 def protein_pipeline():
+    wait_for_data = FileSensor(
+        task_id="wait_for_data",
+        filepath="/app/data/proteins.csv",
+        poke_interval=30,
+        timeout=3600,
+        mode="reschedule",
+    )
+
     @task
     def check_data():
         path = Path("/app/data/proteins.csv")
@@ -44,7 +53,7 @@ def protein_pipeline():
     def report():
         print("Protein pipeline completed")
 
-    check_data() >> process >> train >> report()
+    wait_for_data >> check_data() >> process >> train >> report()
 
 
 protein_pipeline()

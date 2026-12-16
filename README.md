@@ -19,7 +19,8 @@ list of tasks:
 - [X] homework №11: added kubernetes manifests and deployed mlflow locally with kind
 - [X] homework №12: add сonfigmap and persistent storage for mlflow in kubernetes
 - [X] homework №13: add ci/cd pipeline which running tests and build dockerfile
-- [X] homework №14: orchestrate protein training with apache airflow
+- [X] homework №14: add orchestration of protein training with apache airflow
+- [X] homework №15: added file sensor to airflow
 
 
 
