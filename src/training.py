@@ -1,19 +1,18 @@
-import pandas as pd
-import torch
-from torch.nn import functional as F
-from torch.utils.data import DataLoader
-
-from src.dataset import ProteinDataset, collate_proteins
-from src.model import ProteinClassifier
+import os
+from datetime import datetime
+from pathlib import Path
 
 import mlflow
 import mlflow.pytorch
-from torch.utils.tensorboard import SummaryWriter
+import pandas as pd
+import torch
+from torch.nn import functional as F
 from torch.profiler import ProfilerActivity, profile, schedule
+from torch.utils.data import DataLoader
+from torch.utils.tensorboard import SummaryWriter
 
-from pathlib import Path
-from datetime import datetime
-import os
+from src.dataset import ProteinDataset, collate_proteins
+from src.model import ProteinClassifier
 
 
 def train_step(model, optimizer, batch):

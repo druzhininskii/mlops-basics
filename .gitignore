@@ -6,3 +6,6 @@ mlflow.db
 mlartifacts/
 results/
 runs/
+.coverage
+coverage.xml
+report.xml
